@@ -23,6 +23,9 @@ weather_api_key = os.getenv("WEATHER_API_KEY")
    
 def get_current_weather(city_name):
 
+    if location_q == "yes" or "y":
+        city = "auto:ip"
+
     url = "http://api.weatherapi.com/v1/current.json"
     
     query_parameters = {
@@ -141,10 +144,7 @@ if __name__ == "__main__":
     # city_name query
     city = input("Enter city name: ")
     days = int(input("Enter desired nubmer of  forecasted days: "))
-
     location_q = input("Do you want to use your current location? (yes/no): ").strip().lower()
-    if location_q == "yes" or "y":
-        city = "auto:ip"
 
     #determine if key still works
     #print(load_dotenv())
@@ -153,4 +153,4 @@ if __name__ == "__main__":
     
 
     get_current_weather(city)
-    get_forecasted_weather(city, days)
+   # get_forecasted_weather(city, days)
