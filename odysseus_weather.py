@@ -68,7 +68,6 @@ def get_current_weather(city_name):
     
 
 
-
 def get_forecasted_weather(city_name, num_days):
 
     url = "http://api.weatherapi.com/v1/forecast.json"
@@ -121,6 +120,15 @@ def get_forecasted_weather(city_name, num_days):
     except Exception as err:
         print(f"Unkown error occured: {err}")
         traceback.print_exc()
+
+
+def get_postion():
+    url = "http://api.weatherapi.com/v1/ip.json"
+
+    query_parameters = {
+        "key": weather_api_key,
+        
+    }
         
 
 
@@ -132,7 +140,11 @@ if __name__ == "__main__":
    
     # city_name query
     city = input("Enter city name: ")
-    days = int(input("Enter nubmer of days: "))
+    days = int(input("Enter desired nubmer of  forecasted days: "))
+
+    location_q = input("Do you want to use your current location? (yes/no): ").strip().lower()
+    if location_q == "yes" or "y":
+        city = "auto:ip"
 
     #determine if key still works
     #print(load_dotenv())
