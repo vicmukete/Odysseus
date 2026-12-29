@@ -150,7 +150,5 @@ if __name__ == "__main__":
     #print(load_dotenv())
 
 
-    
-
     get_current_weather(city)
    # get_forecasted_weather(city, days)

@@ -16,3 +16,6 @@ Odyssesus Capabilities
     b. Memory
     c. Battery
     d. Network
+
+
+ensure virtual environment: .\.venv\Scripts\Activate.ps1
